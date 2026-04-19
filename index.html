@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 2</title>
+
+<style>
+body{
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin-top: 80px;
+    background-color: rgb(231, 159, 71);
+}
+.container{
+    background-color: rgb(238, 238, 125);
+    padding: 20px;
+    width: 300px;
+    margin: auto;
+    border: 1px solid #ccc
+}
+    input{
+        padding: 6px;
+        width: 80%;
+        margin-bottom: 10px;
+    }
+    button{
+        padding: 8px 15px;
+        background-color: rgb(231, 87, 87);
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+    output{
+        margin-top: 15px;
+        text-align:left; 
+    }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+    <h2>Heat Index Calculator</h2>
+
+    <input type="number" id="temp" placeholder="Enter temperature (°C)">
+    <input type="number" id="humidity" placeholder="Enter humidity (%)">
+    <br><br>
+
+    <button onclick="calculateHeatIndex()">🔥Check🔥</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function calculateHeatIndex(){
+    var temp = Number(document.getElementById("temp").value);
+    var humidity = Number(document.getElementById("humidity").value);
+
+    if (temp === "" || humidity === ""){
+        alert("Please enter both temperature and humidity.");
+        return;
+    }
+
+    
+    var heatIndex = temp + (0.33 * humidity) - 4;
+
+    var status = "";
+
+    switch(true){
+        case (heatIndex <= 27):
+            status = "Comfortable / Cool";
+            break;
+
+        case (heatIndex >= 28 && heatIndex <= 32):
+            status = "Warm";
+            break;
+
+        case (heatIndex >= 33 && heatIndex <= 37):
+            status = "Hot";
+            break;
+
+        case (heatIndex >= 38 && heatIndex <= 41):
+            status = "Very Hot / Caution";
+            break;
+
+        case (heatIndex >= 42):
+            status = "Extreme Heat / Danger";
+            break;
+
+    }
+
+    alert("Heat Index: " + heatIndex.toFixed(2) + "°C\nStatus: " + status);
+
+    document.getElementById("result").innerHTML =
+        "Heat Index: " + heatIndex.toFixed(2) + "°C<br>Status: " + status;
+}
+</script>
+    
+</body>
+</html>
